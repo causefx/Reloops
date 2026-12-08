@@ -94,6 +94,7 @@ All settings go in `.env` (or `.env.docker` in a checkout).
 | `STORAGE_FILE_SIZE_LIMIT` | `2147483648` | Largest upload in bytes (2 GiB) |
 | `ASSET_AI_PROVIDER`, `OPENAI_API_KEY`, `ASSET_AI_*` | `mock` | Asset intelligence worker; see [Local Setup](SETUP.md#optional-openai-metadata) |
 | `SCREENSHOTONE_ACCESS_KEY` | unset | Website screenshots |
+| `REALTIME_RLIMIT_NOFILE` | unset | Raise Realtime's open-file limit for many concurrent clients; must not exceed the host's hard limit (`ulimit -Hn`) |
 
 Secrets created by `gen-keys`: `POSTGRES_PASSWORD`, `JWT_SECRET`, `ANON_KEY`,
 `SERVICE_ROLE_KEY`, `SECRET_KEY_BASE`, `REALTIME_DB_ENC_KEY`. If you change
