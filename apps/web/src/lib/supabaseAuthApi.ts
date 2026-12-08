@@ -15,7 +15,10 @@ export type SupabaseStoredUser = {
   [k: string]: unknown
 }
 
-const SUPABASE_AUTH_KEY_RE = /^sb-[^-]+-auth-token$/
+// supabase-js stores the session as `sb-<first label of the API hostname>-auth-token`.
+// That label can contain dashes (e.g. `docker-proxmox.home.lab`), so match any
+// non-empty label. The `$` keeps `...-auth-token-code-verifier` from matching.
+const SUPABASE_AUTH_KEY_RE = /^sb-.+-auth-token$/
 
 function safeParseJson<T>(raw: string): T | null {
   try {
