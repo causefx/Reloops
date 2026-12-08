@@ -18,13 +18,15 @@ declare const EdgeRuntime: {
 
 type FunctionConfig = { verifyJWT: boolean; importMapPath?: string };
 
-const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
+// Edge Runtime compiles this file into a temporary folder before running it,
+// so paths come from the mount point, not from import.meta.url.
+const ROOT = (Deno.env.get("RELOOPS_FUNCTIONS_ROOT") ?? "/home/deno/reloops").replace(/\/$/, "");
 const FUNCTIONS_DIR = `${ROOT}/supabase/functions`;
 const JWT_SECRET = Deno.env.get("JWT_SECRET") ?? "";
 const MAX_WORKER_RETRIES = 3;
 
 // The router needs the signing secret; user functions never do.
-const HIDDEN_ENV = new Set(["HOME", "HOSTNAME", "PATH", "PWD", "JWT_SECRET"]);
+const HIDDEN_ENV = new Set(["HOME", "HOSTNAME", "PATH", "PWD", "JWT_SECRET", "RELOOPS_FUNCTIONS_ROOT"]);
 
 const functionsConfig: Record<string, FunctionConfig> = JSON.parse(
   await Deno.readTextFile(`${ROOT}/main/functions.json`),

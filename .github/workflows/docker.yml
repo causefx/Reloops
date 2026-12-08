@@ -48,6 +48,12 @@ jobs:
         env:
           RELOOPS_TEST_URL: http://127.0.0.1:6173
           RELOOPS_TEST_DOCKER: "1"
+      # Artifacts can be hard to reach, so failures also land in the job log.
+      - name: Show Docker status and logs
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --tail=150
       - name: Collect Docker logs
         if: always()
         run: |
