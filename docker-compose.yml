@@ -157,7 +157,10 @@ services:
       APP_NAME: realtime
       ERL_AFLAGS: -proto_dist inet_tcp
       DNS_NODES: "''"
-      RLIMIT_NOFILE: "10000"
+      # Empty by default, as in `supabase start`. Realtime's run.sh raises the
+      # soft open-files limit to this value under `set -e`, so a value above the
+      # host's hard limit (common for Docker inside an LXC) stops it at boot.
+      RLIMIT_NOFILE: ${REALTIME_RLIMIT_NOFILE:-}
       SEED_SELF_HOST: "true"
       RUN_JANITOR: "true"
     healthcheck:
