@@ -214,6 +214,7 @@ services:
       - reloops-config:/home/deno/reloops
       - deno-cache:/root/.cache/deno
     environment:
+      RELOOPS_FUNCTIONS_ROOT: /home/deno/reloops
       JWT_SECRET: ${JWT_SECRET}
       SUPABASE_URL: http://kong:8000
       URL_SUPABASE: http://kong:8000
